@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinner Dare</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #d35400;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
+      background: #e67e22;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #cf711c;
+    }
+    #task {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: pre-line; /* keeps line breaks */
+    }
+  </style>
+</head>
+<body>
+  <h1>Dinner Dare</h1>
+  <p>
+    Welcome to Dinner Dare, a fun game for you and your dinner guests to casually play over the course of your meal.<br><br>
+    Each person will receive <strong>2 dares</strong>. Simply click the button below to get your dares. Whatever tasks you receive you must complete before the end of dinner.<br><br>
+    Successfully go undetected and you’re the winner, but get called out and you lose :)
+  </p>
+  <button onclick="generateTask()">Get My Dares</button>
+  <div id="task"></div>
+
+  <script>
+    let tasks = [
+      // First 25
+      "Take a sip of your drink every time someone else does.",
+      "Use someone’s name at least three times in one conversation.",
+      "Work the word 'pineapple' into conversation naturally.",
+      "Compliment the person across from you twice during the meal.",
+      "Casually bring up a movie you’ve seen recently.",
+      "Offer to pass something (salt, sauce, napkins) without being asked.",
+      "At some point, ask the server for a food recommendation—even if you’ve already ordered.",
+      "Subtly mimic the gestures of the person next to you.",
+      "Drop in a fun fact (real or made up) during conversation.",
+      "Say 'that’s interesting' at least twice tonight.",
+      "Ask a question about the restaurant’s décor.",
+      "Start a sentence with 'you know what’s funny…' at least once.",
+      "Mention a place you’d like to travel to.",
+      "Nod three times in a row during someone’s story.",
+      "Say 'good point' to someone’s comment.",
+      "Ask if anyone has tried something new recently.",
+      "Casually mention a random holiday (real or obscure).",
+      "Encourage someone to taste something on your plate.",
+      "Ask a question about someone’s favorite childhood food.",
+      "Use the phrase 'speaking of which…' to change the subject.",
+      "Reference the weather in conversation at least once.",
+      "Offer to refill someone’s water glass.",
+      "Work a color (blue, red, green, etc.) into conversation.",
+      "Ask someone at the table about their favorite dessert.",
+      "Say 'exactly!' in agreement with someone at least twice.",
+
+      // Additional 25
+      "Ask someone what their favorite restaurant in town is.",
+      "Say 'that reminds me of…' to shift the topic.",
+      "Compliment someone’s choice of drink or dish.",
+      "Bring up a song you’ve had stuck in your head.",
+      "Ask if anyone has a go-to comfort food.",
+      "Say 'I read somewhere that…' during conversation.",
+      "Ask about someone’s favorite season of the year.",
+      "Point out something interesting on the menu.",
+      "Use the phrase 'believe it or not' once tonight.",
+      "Ask someone about their favorite type of cuisine.",
+      "Compliment the table presentation or ambiance.",
+      "Say 'good question!' when someone asks something.",
+      "Suggest sharing a dish, appetizer, or dessert.",
+      "Mention something funny you saw recently.",
+      "Ask if anyone has a favorite family recipe.",
+      "Use the word 'delicious' at least twice.",
+      "Offer someone at the table the first bite of something.",
+      "Say 'I can’t decide if…' during the meal.",
+      "Bring up a hobby you enjoy.",
+      "Ask someone about a recent celebration or milestone.",
+      "Say 'you’ve got to try this sometime' about a food.",
+      "Use the word 'amazing' at least once tonight.",
+      "Ask about the best meal someone’s ever had.",
+      "Tell someone their choice sounds really good.",
+      "End a sentence with 'right?' at least once."
+    ];
+
+    function generateTask() {
+      if (tasks.length < 2) {
+        document.getElementById("task").innerText = "Not enough dares left for a full set!";
+        return;
+      }
+
+      // Select 2 unique random tasks
+      const task1Index = Math.floor(Math.random() * tasks.length);
+      const task1 = tasks.splice(task1Index, 1)[0];
+
+      const task2Index = Math.floor(Math.random() * tasks.length);
+      const task2 = tasks.splice(task2Index, 1)[0];
+
+      document.getElementById("task").innerText = `Your Dares:\n1. ${task1}\n2. ${task2}`;
+    }
+  </script>
+</body>
+</html>
